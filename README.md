@@ -22,7 +22,6 @@ Modern, responsive personal website showcasing my background in software enginee
 
 - **Hero**: Eye-catching introduction with gradient background
 - **About**: Personal introduction and background
-- **Projects**: Card-based showcase of college projects
 - **Chess**: Chess career highlights and resources
 - **Contact**: Social media links and contact information
 
@@ -31,7 +30,6 @@ Modern, responsive personal website showcasing my background in software enginee
 - Smooth scroll navigation
 - Fade-in animations on scroll
 - Hover effects on interactive elements
-- Card-based project layouts with image zoom effects
 - Glass morphism effects on navigation
 - Responsive typography with clamp()
 - Custom CSS variables for easy theming
@@ -66,7 +64,7 @@ The website uses:
 │   ├── site.css       # Custom styles
 │   ├── site.js        # Interactive features
 │   └── back.svg       # Background SVG
-├── *.jpg, *.png       # Project images
+├── *.jpg, *.png       # Site images
 └── README.md          # This file
 ```
 
@@ -77,7 +75,6 @@ The website uses:
 - Implemented modern design with improved UX
 - Added dark mode support
 - Improved accessibility and performance
-- Redesigned with card-based layouts
 - Added smooth animations and transitions
 
 ## 📞 Contact

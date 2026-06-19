@@ -130,15 +130,6 @@ document.querySelectorAll('.animate-on-scroll').forEach(el => {
     observer.observe(el);
 });
 
-// Add animate-on-scroll class to project cards
-window.addEventListener('load', () => {
-    document.querySelectorAll('.project-card').forEach((card, index) => {
-        card.classList.add('animate-on-scroll');
-        card.style.transitionDelay = `${index * 0.1}s`;
-        observer.observe(card);
-    });
-});
-
 // ========================================
 // Scroll Indicator Click
 // ========================================
