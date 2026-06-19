@@ -33,6 +33,8 @@ Modern, responsive personal website showcasing my background in software enginee
 - Glass morphism effects on navigation
 - Responsive typography with clamp()
 - Custom CSS variables for easy theming
+- Reduced-motion support
+- Accessible keyboard and screen-reader navigation
 
 ## 🌙 Dark Mode
 
@@ -63,7 +65,7 @@ The website uses:
 ├── assets/
 │   ├── site.css       # Custom styles
 │   ├── site.js        # Interactive features
-│   └── back.svg       # Background SVG
+│   └── back.jpg       # Optimized hero background
 ├── *.jpg, *.png       # Site images
 └── README.md          # This file
 ```

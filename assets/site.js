@@ -4,36 +4,42 @@
 const themeToggle = document.getElementById('themeToggle');
 const html = document.documentElement;
 const icon = themeToggle.querySelector('i');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// Check for saved theme preference or default to 'light' mode
-const currentTheme = localStorage.getItem('theme') || 'light';
-html.setAttribute('data-theme', currentTheme);
-updateThemeIcon(currentTheme);
+updateThemeToggle(html.getAttribute('data-theme') || 'light');
 
 themeToggle.addEventListener('click', () => {
     const currentTheme = html.getAttribute('data-theme');
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
 
     html.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateThemeIcon(newTheme);
+    try {
+        localStorage.setItem('theme', newTheme);
+    } catch (error) {
+        // The selected theme still applies when storage is unavailable.
+    }
+    updateThemeToggle(newTheme);
 });
 
-function updateThemeIcon(theme) {
-    if (theme === 'dark') {
+function updateThemeToggle(theme) {
+    const isDark = theme === 'dark';
+
+    if (isDark) {
         icon.classList.remove('fa-moon');
         icon.classList.add('fa-sun');
     } else {
         icon.classList.remove('fa-sun');
         icon.classList.add('fa-moon');
     }
+
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 }
 
 // ========================================
 // Navbar Scroll Effect
 // ========================================
 const navbar = document.getElementById('mainNav');
-let lastScroll = 0;
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
@@ -43,9 +49,7 @@ window.addEventListener('scroll', () => {
     } else {
         navbar.classList.remove('scrolled');
     }
-
-    lastScroll = currentScroll;
-});
+}, { passive: true });
 
 // ========================================
 // Smooth Scroll for Navigation Links
@@ -57,7 +61,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         // Skip if it's just "#"
         if (href === '#') {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
             return;
         }
 
@@ -69,7 +73,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
             window.scrollTo({
                 top: targetPosition,
-                behavior: 'smooth'
+                behavior: reducedMotion.matches ? 'auto' : 'smooth'
             });
 
             // Close mobile menu if open
@@ -99,55 +103,18 @@ function updateActiveNavLink() {
         if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
             navLinks.forEach(link => {
                 link.classList.remove('active');
+                link.removeAttribute('aria-current');
                 if (link.getAttribute('href') === `#${sectionId}`) {
                     link.classList.add('active');
+                    link.setAttribute('aria-current', 'location');
                 }
             });
         }
     });
 }
 
-window.addEventListener('scroll', updateActiveNavLink);
-
-// ========================================
-// Scroll Animations
-// ========================================
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('animated');
-        }
-    });
-}, observerOptions);
-
-// Observe all elements with animate-on-scroll class
-document.querySelectorAll('.animate-on-scroll').forEach(el => {
-    observer.observe(el);
-});
-
-// ========================================
-// Scroll Indicator Click
-// ========================================
-const scrollIndicator = document.querySelector('.scroll-indicator');
-if (scrollIndicator) {
-    scrollIndicator.addEventListener('click', () => {
-        const aboutSection = document.getElementById('about');
-        if (aboutSection) {
-            const navbarHeight = navbar.offsetHeight;
-            const targetPosition = aboutSection.offsetTop - navbarHeight;
-
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-        }
-    });
-}
+window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+updateActiveNavLink();
 
 // ========================================
 // Update Copyright Year
@@ -158,44 +125,16 @@ if (yearSpan) {
 }
 
 // ========================================
-// Lazy Loading Images
-// ========================================
-if ('loading' in HTMLImageElement.prototype) {
-    const images = document.querySelectorAll('img[loading="lazy"]');
-    images.forEach(img => {
-        img.src = img.dataset.src;
-    });
-} else {
-    // Fallback for browsers that don't support lazy loading
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js';
-    document.body.appendChild(script);
-}
-
-// ========================================
 // Parallax Effect for Hero Section
 // ========================================
 const heroOverlay = document.querySelector('.hero-overlay');
-if (heroOverlay) {
+if (heroOverlay && !reducedMotion.matches) {
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
         const parallax = scrolled * 0.5;
         heroOverlay.style.transform = `translateY(${parallax}px)`;
-    });
+    }, { passive: true });
 }
-
-// ========================================
-// Add hover effect to social icons
-// ========================================
-document.querySelectorAll('.social-icon, .social-icon-large').forEach(icon => {
-    icon.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-5px) scale(1.1)';
-    });
-
-    icon.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
 
 // ========================================
 // Console Easter Egg

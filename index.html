@@ -15,6 +15,18 @@
 
     <title>Yian Liou | Software Engineer</title>
 
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        }());
+    </script>
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -24,19 +36,11 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
 
     <!-- Custom styles -->
     <link href="assets/site.css" rel="stylesheet">
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-    </script>
 </head>
 <body>
     <!-- Navigation -->
@@ -59,8 +63,9 @@
                         <a class="nav-link" href="#contact">Contact</a>
                     </li>
                     <li class="nav-item">
-                        <button class="btn btn-link nav-link theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                            <i class="fas fa-moon"></i>
+                        <button class="btn btn-link nav-link theme-toggle" id="themeToggle"
+                                type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                            <i class="fas fa-moon" aria-hidden="true"></i>
                         </button>
                     </li>
                 </ul>
@@ -80,31 +85,33 @@
                         <h1 class="hero-title fade-in">Hi, I'm <span>Yian Liou</span></h1>
                         <p class="hero-subtitle fade-in">Software Engineer | Chess Enthusiast | Bay Area Native</p>
                         <div class="hero-cta fade-in">
-                            <a href="#about" class="btn btn-primary btn-lg me-3">
-                                <i class="fas fa-user me-2"></i>Learn More
+                            <a href="#about" class="btn btn-primary btn-lg">
+                                <i class="fas fa-user me-2" aria-hidden="true"></i>Learn More
                             </a>
                             <a href="#contact" class="btn btn-outline-light btn-lg">
-                                <i class="fas fa-envelope me-2"></i>Get In Touch
+                                <i class="fas fa-envelope me-2" aria-hidden="true"></i>Get In Touch
                             </a>
                         </div>
                         <div class="social-links mt-4 fade-in">
-                            <a href="https://github.com/yliou" target="_blank" rel="noopener" class="social-icon">
-                                <i class="fab fa-github"></i>
+                            <a href="https://github.com/yliou" target="_blank" rel="noopener"
+                               class="social-icon" aria-label="Yian Liou on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
                             </a>
-                            <a href="https://www.linkedin.com/in/yian-liou-2255748a" target="_blank" rel="noopener" class="social-icon">
-                                <i class="fab fa-linkedin"></i>
+                            <a href="https://www.linkedin.com/in/yian-liou-2255748a" target="_blank" rel="noopener"
+                               class="social-icon" aria-label="Yian Liou on LinkedIn">
+                                <i class="fab fa-linkedin" aria-hidden="true"></i>
                             </a>
-                            <a href="mailto:yliou@berkeley.edu" class="social-icon">
-                                <i class="fas fa-envelope"></i>
+                            <a href="mailto:yliou@berkeley.edu" class="social-icon" aria-label="Email Yian Liou">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <i class="fas fa-chevron-down"></i>
-        </div>
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to the About section">
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </a>
     </header>
 
     <!-- About Section -->
@@ -132,7 +139,7 @@
     </section>
 
     <!-- Chess Section -->
-    <section id="chess" class="section-padding">
+    <section id="chess" class="section-padding bg-light">
         <div class="container">
             <div class="section-header text-center mb-5">
                 <h2 class="section-title">Chess Career</h2>
@@ -143,21 +150,22 @@
                     <div class="chess-card">
                         <div class="row align-items-center">
                             <div class="col-md-4 text-center mb-4 mb-md-0">
-                                <img src="prochess.jpg" alt="Chess" class="chess-image img-fluid rounded-3">
+                                <img src="prochess.jpg" alt="Yian Liou playing competitive chess"
+                                     class="chess-image img-fluid rounded-3" width="300" height="300" loading="lazy">
                             </div>
                             <div class="col-md-8">
                                 <div class="chess-content">
-                                    <h3 class="mb-4">Chess Achievements & Resources</h3>
+                                    <h3 class="mb-4">Chess Achievements &amp; Resources</h3>
 
                                     <div class="chess-links mb-4">
                                         <a href="http://ratings.fide.com/card.phtml?event=2039583"
                                            target="_blank" rel="noopener" class="chess-link">
-                                            <i class="fas fa-chess-knight me-2"></i>
+                                            <i class="fas fa-chess-knight me-2" aria-hidden="true"></i>
                                             FIDE Chess Profile
                                         </a>
                                         <a href="http://www.uschess.org/msa/MbrDtlMain.php?12948665"
                                            target="_blank" rel="noopener" class="chess-link">
-                                            <i class="fas fa-chess me-2"></i>
+                                            <i class="fas fa-chess me-2" aria-hidden="true"></i>
                                             USCF Chess Profile
                                         </a>
                                     </div>
@@ -169,12 +177,12 @@
                                         <h4 class="mt-4">Resources</h4>
                                         <ul class="list-unstyled">
                                             <li class="mb-2">
-                                                <i class="fas fa-link me-2 text-primary"></i>
+                                                <i class="fas fa-link me-2 text-primary" aria-hidden="true"></i>
                                                 <a href="https://fpawn.blogspot.com/search/label/Yian"
                                                    target="_blank" rel="noopener">Junior Chess Career</a>
                                             </li>
                                             <li class="mb-2">
-                                                <i class="fas fa-link me-2 text-primary"></i>
+                                                <i class="fas fa-link me-2 text-primary" aria-hidden="true"></i>
                                                 <a href="https://fpawn.blogspot.com/2012/12/reprint-how-to-get-from-1600-to-2000.html"
                                                    target="_blank" rel="noopener">How to improve from 1600 to 2000 USCF</a>
                                             </li>
@@ -190,7 +198,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section-padding bg-light">
+    <section id="contact" class="section-padding">
         <div class="container">
             <div class="section-header text-center mb-5">
                 <h2 class="section-title">Get In Touch</h2>
@@ -201,16 +209,18 @@
                     <p class="lead mb-4">Feel free to reach out for collaborations or just a friendly hello!</p>
                     <div class="contact-info">
                         <a href="mailto:yliou@berkeley.edu" class="contact-item">
-                            <i class="fas fa-envelope"></i>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
                             <span>yliou@berkeley.edu</span>
                         </a>
                     </div>
                     <div class="social-links-large mt-4">
-                        <a href="https://github.com/yliou" target="_blank" rel="noopener" class="social-icon-large">
-                            <i class="fab fa-github"></i>
+                        <a href="https://github.com/yliou" target="_blank" rel="noopener"
+                           class="social-icon-large" aria-label="Yian Liou on GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/yian-liou-2255748a" target="_blank" rel="noopener" class="social-icon-large">
-                            <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/yian-liou-2255748a" target="_blank" rel="noopener"
+                           class="social-icon-large" aria-label="Yian Liou on LinkedIn">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
